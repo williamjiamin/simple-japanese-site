@@ -6,115 +6,101 @@
   <title>Simple JLPT Prep — Japanese practice from N5 to N1</title>
   <meta name="description" content="A focused Japanese study app for iPhone, iPad, and Android with JLPT N5–N1 lessons, practice questions, explanations, dictionary tools, and spaced review.">
   <link rel="stylesheet" href="style.css">
+  <script defer src="preview.js"></script>
 </head>
-<body>
-<div class="sheet">
-  <header class="topbar">
-    <a class="brand" href="index.html">
-      <span class="seal" aria-hidden="true">語</span>
-      <span>Simple <strong>JLPT</strong> Prep</span>
-    </a>
-    <nav aria-label="Site links">
+<body class="hub">
+<main>
+  <header class="masthead">
+    <strong>Simple JLPT Prep <span lang="ja" aria-hidden="true">学</span></strong>
+    <nav aria-label="Study previews">
+      <a href="#tracks">Study Tracks</a>
       <a href="study-cards.html">Study Cards</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#pitch">Pitch Tones</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <span class="platform">iPhone &amp; iPad · On device</span>
+  </header>
+
+  <section class="welcome">
+    <h1>Master Japanese from N5 to N1</h1>
+    <p class="tagline">Structured JLPT study paths, readable furigana, and spaced review without ads or cross-app tracking.</p>
+    <div id="tracks" role="group" aria-label="Study tracks, beginner to advanced. Pick a sample card.">
+      <button type="button" disabled aria-pressed="false"><b>N5</b><span>Beginner</span></button>
+      <button type="button" disabled aria-pressed="false"><b>N4</b><span>Elementary</span></button>
+      <button type="button" disabled aria-pressed="true"><b>N3</b><span>Intermediate</span></button>
+      <button type="button" disabled aria-pressed="false"><b>N2</b><span>Upper level</span></button>
+      <button type="button" disabled aria-pressed="false"><b>N1</b><span>Advanced</span></button>
+    </div>
+  </section>
+
+  <aside aria-label="Try a five-card sample deck">
+    <section id="flashcards" aria-label="Flashcard">
+      <div class="card-top">
+        <span id="deck-status" role="status">N3 · Sample card</span>
+        <button type="button" id="furigana" aria-label="Furigana" aria-pressed="true" hidden>Furigana: <span>ON</span></button>
+      </div>
+      <div class="word" aria-live="polite" aria-atomic="true">
+        <ruby lang="ja">木漏れ日<rt>こもれび</rt></ruby>
+        <p>sunlight filtering through leaves</p>
+      </div>
+      <div id="ratings" role="group" aria-label="How soon should this sample return?" hidden>
+        <button type="button" title="Try the same card now">Again</button>
+        <button type="button" title="Repeat after one card">Hard</button>
+        <button type="button" title="Repeat after three cards">Good</button>
+        <button type="button" title="Repeat after four cards">Easy</button>
+      </div>
+    </section>
+    <section id="pitch" aria-label="Pitch accent">
+      <div class="pattern">
+        <b lang="ja">こもれび</b>
+        <span>Heiban [0]</span>
+        <svg viewBox="0 0 200 22" role="img" aria-label="Low, high, high, high">
+          <path d="M0 18H44Q50 18 50 11T56 4H200"/>
+        </svg>
+      </div>
+      <button id="tones" type="button" aria-label="Play pitch tones, not speech" title="Play pitch tones, not speech" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2 22 12 4 22Z"/></svg>
+        <svg viewBox="0 0 240 30" preserveAspectRatio="none" aria-hidden="true">
+          <path/>
+          <path/>
+        </svg>
+      </button>
+    </section>
+  </aside>
+
+  <div class="features">
+    <section>
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>Five levels in one study path</h2>
+      <p>Choose JLPT N5, N4, N3, N2, or N1. Work through structured lessons and practice questions with immediate answers, explanations, and level-specific progress.</p>
+    </section>
+    <section>
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19 8 5l6 14M4 14h8m4-4c5-2 6 0 6 3v6m0-6c-10-1-7 9 0 5"/></svg>Japanese stays readable</h2>
+      <p>Adjust furigana, hear Japanese with the device voice, tap Japanese text for dictionary help, save your own words, and optionally download an offline dictionary core.</p>
+    </section>
+    <section>
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/></svg>Review what needs attention</h2>
+      <p>Spaced review schedules missed and due items, while the progress dashboard keeps each JLPT level separate.</p>
+    </section>
+    <section>
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>Private study tools</h2>
+      <p>No account, ads, analytics, or cross-app tracking. Progress, saved words, and photo stickers stay on your device. Photos are processed on-device and are not uploaded by the app.</p>
+    </section>
+  </div>
+
+  <div class="release">
+    <span class="badge">iPhone and iPad release in review · Android in development</span>
+    <nav aria-label="Help and policies">
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms of Use</a>
       <a href="support.html">Support</a>
     </nav>
-    <span class="status-pill">iPhone &amp; iPad in review · Android in dev</span>
-  </header>
-
-  <main class="studio-grid">
-    <section class="studio-main">
-      <h1>Master Japanese from <span>N5 to N1</span></h1>
-      <p class="tagline">Learn, practise, look up, and review Japanese from N5 through N1 — structured lessons, readable furigana, and private on-device progress.</p>
-
-      <div class="jlpt-track" aria-label="JLPT levels N5 to N1">
-        <div class="level-card">
-          <div class="lvl">N5</div>
-          <div class="bar"><span style="width: 85%"></span></div>
-          <p>Foundations</p>
-        </div>
-        <div class="level-card">
-          <div class="lvl">N4</div>
-          <div class="bar"><span style="width: 72%"></span></div>
-          <p>Everyday</p>
-        </div>
-        <div class="level-card active">
-          <div class="lvl">N3</div>
-          <div class="bar"><span style="width: 68%"></span></div>
-          <span class="track-tag">Intermediate</span>
-        </div>
-        <div class="level-card">
-          <div class="lvl">N2</div>
-          <div class="bar"><span style="width: 34%"></span></div>
-          <p>Fluent Reading</p>
-        </div>
-        <div class="level-card">
-          <div class="lvl">N1</div>
-          <div class="bar"><span style="width: 14%"></span></div>
-          <p>Mastery</p>
-        </div>
-      </div>
-
-      <div class="pillar-grid">
-        <article class="pillar-card">
-          <h2>Five levels in one study path</h2>
-          <p>Choose JLPT N5, N4, N3, N2, or N1. Work through structured lessons and practice questions with immediate answers, explanations, and level-specific progress.</p>
-        </article>
-        <article class="pillar-card">
-          <h2>Japanese stays readable</h2>
-          <p>Adjust furigana, hear Japanese with the device voice, tap Japanese text for dictionary help, save your own words, and optionally download an offline dictionary core.</p>
-        </article>
-        <article class="pillar-card">
-          <h2>Review what needs attention</h2>
-          <p>Spaced review schedules missed and due items, while the progress dashboard keeps each JLPT level separate.</p>
-        </article>
-        <article class="pillar-card">
-          <h2>Private study tools</h2>
-          <p>No account, ads, analytics, or cross-app tracking. Progress, saved words, and photo stickers stay on your device. Photos are processed on-device and are not uploaded by the app.</p>
-        </article>
-      </div>
-    </section>
-
-    <aside class="studio-side" aria-label="Furigana and pitch study preview">
-      <div class="flashcard">
-        <span class="pill-chip">Furigana: ON</span>
-        <div class="kanji-display" lang="ja">
-          <ruby class="full-kana">木<rt>こ</rt>漏<rt>も</rt>れ<rt></rt>日<rt>び</rt></ruby>
-        </div>
-        <p class="gloss">sunlight filtering through leaves</p>
-        <div class="grade-row" aria-hidden="true">
-          <span class="grade g-again">Again</span>
-          <span class="grade g-hard">Hard</span>
-          <span class="grade g-good">Good</span>
-          <span class="grade g-easy">Easy</span>
-        </div>
-      </div>
-
-      <div class="pitch-card">
-        <div class="pitch-head">
-          <span lang="ja">こもれび</span>
-          <span class="pitch-tag">Pitch Preview</span>
-        </div>
-        <svg viewBox="0 0 260 44" class="pitch-wave" aria-hidden="true">
-          <path d="M10 30 L52 14 L132 14 L172 30 L250 30" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="2" />
-          <circle cx="52" cy="14" r="4" fill="#cff9e6" />
-          <circle cx="132" cy="14" r="4" fill="#cff9e6" />
-          <circle cx="172" cy="30" r="4" fill="#e58a7c" />
-          <rect x="18" y="34" width="6" height="8" rx="2" fill="rgba(255,255,255,0.28)" />
-          <rect x="30" y="28" width="6" height="14" rx="2" fill="rgba(255,255,255,0.52)" />
-          <rect x="42" y="24" width="6" height="18" rx="2" fill="rgba(255,255,255,0.72)" />
-          <rect x="208" y="28" width="6" height="14" rx="2" fill="rgba(255,255,255,0.45)" />
-          <rect x="220" y="32" width="6" height="10" rx="2" fill="rgba(255,255,255,0.28)" />
-        </svg>
-      </div>
-    </aside>
-  </main>
+  </div>
 
   <footer>
     <p>© 2026 LIPAI WANG · <a href="mailto:support@rippaxlabs.com">support@rippaxlabs.com</a></p>
     <p>Simple JLPT Prep is an independent study aid. It is not affiliated with or endorsed by the Japan Foundation or Japan Educational Exchanges and Services.</p>
   </footer>
-</div>
+</main>
 </body>
 </html>
