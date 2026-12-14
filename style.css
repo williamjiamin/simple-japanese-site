@@ -344,3 +344,35 @@ footer p { margin: .25rem 0; }
   .jlpt-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pillar-grid { grid-template-columns: 1fr; }
 }
+
+/* Study Cards Pack */
+main.cards-main { width: auto; max-width: none; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0; }
+.cards-hero { margin-bottom: 28px; }
+.cards-hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.15; margin: 6px 0 10px; }
+.cards-hero h1 span { color: var(--vermillion); }
+.eyebrow { margin: 0; font: 700 .75rem/1.4 ui-sans-serif, system-ui, sans-serif; letter-spacing: .08em; color: var(--soft-ink); text-transform: uppercase; }
+.jump-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-family: ui-sans-serif, system-ui, sans-serif; }
+.jump-pills a { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--indigo); font-size: .88rem; font-weight: 600; text-decoration: none; }
+.jump-pills a:hover { border-color: var(--vermillion); color: var(--vermillion); }
+.card-section { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+.section-head h2 { margin: 0 0 6px; font-size: 1.45rem; }
+.section-head p { margin: 0 0 16px; color: var(--soft-ink); font-family: ui-sans-serif, system-ui, sans-serif; font-size: .92rem; }
+.study-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.study-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .78rem; }
+.card-num { font-weight: 700; color: var(--vermillion); text-transform: uppercase; letter-spacing: .05em; }
+.pitch-badge { padding: 3px 9px; border-radius: 999px; background: var(--indigo); color: #fff; font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.card-word { font-size: 2rem; font-weight: 700; line-height: 1.4; color: var(--ink); font-family: "Hiragino Mincho ProN", "Yu Mincho", ui-serif, Georgia, serif; }
+.card-word rt { font-size: .4em; color: var(--soft-ink); font-weight: 500; }
+.card-meaning { margin: 0; font-weight: 700; font-family: ui-sans-serif, system-ui, sans-serif; }
+.card-meaning span { font-weight: 400; color: var(--soft-ink); }
+.card-note { margin: 0; font-size: .88rem; color: var(--soft-ink); font-family: ui-sans-serif, system-ui, sans-serif; }
+.request-box { padding: 10px 12px; background: var(--washi); border: 1px solid var(--line); border-radius: 10px; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .88rem; display: flex; flex-direction: column; gap: 2px; }
+.request-box p { margin: 0; }
+.usage-list { margin: 0; padding-left: 1.15rem; font-size: .86rem; font-family: ui-sans-serif, system-ui, sans-serif; color: var(--soft-ink); }
+.card-dlgs { display: flex; flex-direction: column; gap: 6px; margin-top: auto; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .86rem; }
+.card-dlgs details { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: var(--paper); }
+.card-dlgs summary { cursor: pointer; font-weight: 600; color: var(--indigo); }
+.card-dlgs ul { margin: 6px 0 2px; padding-left: 1.1rem; }
+.card-dlgs li { margin-bottom: 4px; }
+@media (max-width: 760px) { .study-cards-grid { grid-template-columns: 1fr; } }
