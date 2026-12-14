@@ -8,32 +8,112 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <span class="badge">iPhone and iPad release in review · Android in development</span>
-  <h1>Simple <span>JLPT</span> Prep</h1>
-  <p class="tagline">Learn, practise, look up, and review Japanese from N5 through N1.</p>
-  <nav>
-    <a href="privacy.html">Privacy</a>
-    <a href="terms.html">Terms of Use</a>
-    <a href="support.html">Support</a>
-  </nav>
+<div class="sheet">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="seal" aria-hidden="true">語</span>
+      <span>Simple <strong>JLPT</strong> Prep</span>
+    </a>
+    <nav aria-label="Site links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <span class="status-pill">iPhone &amp; iPad in review · Android in dev</span>
+  </header>
 
-  <h2>Five levels in one study path</h2>
-  <p>Choose JLPT N5, N4, N3, N2, or N1. Work through structured lessons and practice questions with immediate answers, explanations, and level-specific progress.</p>
+  <main class="studio-grid">
+    <section class="studio-main">
+      <h1>Master Japanese from <span>N5 to N1</span></h1>
+      <p class="tagline">Learn, practise, look up, and review Japanese from N5 through N1 — structured lessons, readable furigana, and private on-device progress.</p>
 
-  <h2>Japanese stays readable</h2>
-  <p>Adjust furigana, hear Japanese with the device voice, tap Japanese text for dictionary help, save your own words, and optionally download an offline dictionary core.</p>
+      <div class="jlpt-track" aria-label="JLPT levels N5 to N1">
+        <div class="level-card">
+          <div class="lvl">N5</div>
+          <div class="bar"><span style="width: 85%"></span></div>
+          <p>Foundations</p>
+        </div>
+        <div class="level-card">
+          <div class="lvl">N4</div>
+          <div class="bar"><span style="width: 72%"></span></div>
+          <p>Everyday</p>
+        </div>
+        <div class="level-card active">
+          <div class="lvl">N3</div>
+          <div class="bar"><span style="width: 68%"></span></div>
+          <span class="track-tag">Intermediate</span>
+        </div>
+        <div class="level-card">
+          <div class="lvl">N2</div>
+          <div class="bar"><span style="width: 34%"></span></div>
+          <p>Fluent Reading</p>
+        </div>
+        <div class="level-card">
+          <div class="lvl">N1</div>
+          <div class="bar"><span style="width: 14%"></span></div>
+          <p>Mastery</p>
+        </div>
+      </div>
 
-  <h2>Review what needs attention</h2>
-  <p>Spaced review schedules missed and due items, while the progress dashboard keeps each JLPT level separate.</p>
+      <div class="pillar-grid">
+        <article class="pillar-card">
+          <h2>Five levels in one study path</h2>
+          <p>Choose JLPT N5, N4, N3, N2, or N1. Work through structured lessons and practice questions with immediate answers, explanations, and level-specific progress.</p>
+        </article>
+        <article class="pillar-card">
+          <h2>Japanese stays readable</h2>
+          <p>Adjust furigana, hear Japanese with the device voice, tap Japanese text for dictionary help, save your own words, and optionally download an offline dictionary core.</p>
+        </article>
+        <article class="pillar-card">
+          <h2>Review what needs attention</h2>
+          <p>Spaced review schedules missed and due items, while the progress dashboard keeps each JLPT level separate.</p>
+        </article>
+        <article class="pillar-card">
+          <h2>Private study tools</h2>
+          <p>No account, ads, analytics, or cross-app tracking. Progress, saved words, and photo stickers stay on your device. Photos are processed on-device and are not uploaded by the app.</p>
+        </article>
+      </div>
+    </section>
 
-  <h2>Private study tools</h2>
-  <p>No account, ads, analytics, or cross-app tracking. Progress, saved words, and photo stickers stay on your device. Photos are processed on-device and are not uploaded by the app.</p>
+    <aside class="studio-side" aria-label="Furigana and pitch study preview">
+      <div class="flashcard">
+        <span class="pill-chip">Furigana: ON</span>
+        <div class="kanji-display" lang="ja">
+          <ruby class="full-kana">木<rt>こ</rt>漏<rt>も</rt>れ<rt></rt>日<rt>び</rt></ruby>
+        </div>
+        <p class="gloss">sunlight filtering through leaves</p>
+        <div class="grade-row" aria-hidden="true">
+          <span class="grade g-again">Again</span>
+          <span class="grade g-hard">Hard</span>
+          <span class="grade g-good">Good</span>
+          <span class="grade g-easy">Easy</span>
+        </div>
+      </div>
+
+      <div class="pitch-card">
+        <div class="pitch-head">
+          <span lang="ja">こもれび</span>
+          <span class="pitch-tag">Pitch Preview</span>
+        </div>
+        <svg viewBox="0 0 260 44" class="pitch-wave" aria-hidden="true">
+          <path d="M10 30 L52 14 L132 14 L172 30 L250 30" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="2" />
+          <circle cx="52" cy="14" r="4" fill="#cff9e6" />
+          <circle cx="132" cy="14" r="4" fill="#cff9e6" />
+          <circle cx="172" cy="30" r="4" fill="#e58a7c" />
+          <rect x="18" y="34" width="6" height="8" rx="2" fill="rgba(255,255,255,0.28)" />
+          <rect x="30" y="28" width="6" height="14" rx="2" fill="rgba(255,255,255,0.52)" />
+          <rect x="42" y="24" width="6" height="18" rx="2" fill="rgba(255,255,255,0.72)" />
+          <rect x="208" y="28" width="6" height="14" rx="2" fill="rgba(255,255,255,0.45)" />
+          <rect x="220" y="32" width="6" height="10" rx="2" fill="rgba(255,255,255,0.28)" />
+        </svg>
+      </div>
+    </aside>
+  </main>
 
   <footer>
     <p>© 2026 LIPAI WANG · <a href="mailto:support@rippaxlabs.com">support@rippaxlabs.com</a></p>
     <p>Simple JLPT Prep is an independent study aid. It is not affiliated with or endorsed by the Japan Foundation or Japan Educational Exchanges and Services.</p>
   </footer>
-</main>
+</div>
 </body>
 </html>
