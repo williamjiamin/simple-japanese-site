@@ -104,3 +104,7 @@
 @media (forced-colors: active) {
   .study-card .pitch-badge { border: 1px solid CanvasText; --beat-well: Canvas; }
 }
+
+.sound-links { flex: 1 0 100%; margin: .55rem 0; font: 500 .9rem/1.55 system-ui,sans-serif; }
+.sound-links a { display: inline-flex; align-items: center; min-height: 44px; color: #30415d; text-underline-offset: 4px; }
+.sound-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

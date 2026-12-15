@@ -113,7 +113,16 @@
   function draw(pitch) {
     const sample = samples[queue[0]];
     const map = mapBeats(sample.kana, sample.accent);
-    if (map) drawBeats(chart, map);
+    if (map) {
+      drawBeats(chart, map);
+      let key = chart.parentElement.querySelector('.mora-key');
+      if (!key) {
+        key = document.createElement('small');
+        key.className = 'mora-key';
+        chart.after(key);
+      }
+      key.textContent = map.beats.join(' · ') + '  /  ' + map.beats.length + ' morae · ○ particle';
+    }
     // A stylised envelope for each tone, not a recording.
     const bars = Array.from({ length: 48 }, (_, i) => {
       const phase = (i + 0.5) * pitch.length / 48;
