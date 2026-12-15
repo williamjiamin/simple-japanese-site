@@ -64,7 +64,7 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
   --paper: #fcf9f2;
   --ink: #1a1b1e;
   --indigo: #1e2d4a;
-  --line: #dfd4c0;
+  --line: #e2dacb;
   --display: Georgia, "Times New Roman", "Yu Mincho", "Noto Serif CJK JP", serif;
   --lift: 0 12px 28px #47381d22, 0 4px 8px #47381d12;
   --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.73' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23292110' opacity='.064' filter='url(%23f)' d='M0 0h128v128H0z'/%3E%3C/svg%3E");
@@ -181,7 +181,7 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 #tracks button:nth-child(4) { --level: 80%; }
 #tracks button:nth-child(5) { --level: 100%; }
 #tracks button[aria-pressed="true"], #pitch {
-  background: var(--grain) 0 0/128px 128px, linear-gradient(115deg, var(--indigo), #192641);
+  background: var(--grain) 0 0/128px 128px, linear-gradient(115deg, #293c5f, transparent 90%), #1b2538;
   color: var(--paper);
   box-shadow: 0 9px 18px #2d2a232d;
 }
@@ -241,6 +241,7 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 .word p { font-size: 1.035rem; margin: .8rem 0 0; text-wrap: balance; }
 #ratings:not([hidden]) { display: flex; justify-content: center; gap: .48rem; flex-wrap: wrap; }
 #ratings button {
+  min-height: 44px;
   flex: 1;
   padding: .36rem .55rem;
   border-radius: 2rem;
@@ -260,8 +261,9 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
   position: absolute;
   right: 0;
   padding: .15rem .39rem;
-  border-radius: .23rem;
   background: #3c4c68;
+  border: 1px solid #ffffff38;
+  border-radius: 1rem;
   font-size: .7rem;
 }
 .pattern svg {
@@ -301,7 +303,6 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 .hub footer { grid-area: foot; border: 0; padding: 0; margin: 0; font-size: .81rem; color: var(--soft-ink); }
 
 @media (max-width: 74rem) {
-  .masthead .platform { display: none; }
   .hub main { --inset: 1.5rem; }
   .hub aside { padding: 1.1rem; }
   #tracks { gap: .5rem; }
@@ -329,7 +330,7 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 @media (max-width: 41rem) {
   .hub main { --inset: 1rem; width: 96%; margin-top: .65rem; }
   .masthead { padding-inline: .5rem; }
-  .masthead nav { gap: .75rem; font-size: .76rem; justify-content: center; }
+  .masthead nav { font-size: .76rem; }
   .hub h1 { font-size: 2rem; }
   .hub .welcome { padding-block: 1.35rem; }
   .hub .tagline { margin: .5rem 0 1.25rem; font-size: .95rem; }
@@ -344,4 +345,54 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
   #ratings button { padding: .6rem .3rem; font-size: .82rem; }
   .hub #furigana { padding-block: .5rem; }
   .hub .release, .hub footer { margin-inline: .5rem; }
+}
+
+/* The reading control stays in the paper card, with ink indicating the active view. */
+.hub #furigana {
+  min-height: 44px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hub #furigana[aria-pressed="true"] { border-color: #79869d; background: #f7f9fd; }
+.hub #furigana span {
+  display: inline-block;
+  min-width: 3em;
+  padding: .18em .32em;
+  border-radius: 1em;
+  background: #ebe5d8;
+  font-size: .9em;
+  font-weight: 700;
+}
+.hub #furigana[aria-pressed="true"] span { background: #1b2538; color: #fffdf5; }
+.hub #pitch { --beat-well: #1b2538; }
+.hub nav {
+  flex-wrap: nowrap;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  justify-content: space-between;
+}
+.hub nav a {
+  min-width: 44px;
+  min-height: 44px;
+  flex: none;
+  white-space: nowrap;
+  text-align: center;
+  border-radius: 1.5rem;
+}
+.hub nav a:focus-visible { outline-offset: -2px; }
+.hub .masthead nav { gap: .55rem; }
+@media (min-width: 65.01rem) {
+  .hub .masthead { flex-wrap: nowrap; gap: .75rem; padding-inline: 2rem; }
+  .hub .masthead .platform { white-space: nowrap; font-size: .74rem; padding-inline: .52rem; }
+}
+@media (max-width: 80rem) { .hub .masthead .platform { display: none; } }
+@media (max-width: 41rem) {
+  .hub .masthead nav { gap: .25rem; width: 100%; }
+  .hub .release nav { gap: .42rem; }
+}
+@media (forced-colors: active) {
+  .hub #furigana[aria-pressed="true"] span { border: 1px solid Highlight; }
 }
