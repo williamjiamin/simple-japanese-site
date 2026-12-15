@@ -13,6 +13,51 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Simple JLPT Prep","url":"https://williamjiamin.github.io/simple-japanese-site/"},{"@type":"SoftwareApplication","name":"Simple JLPT Prep","operatingSystem":"iOS, iPadOS, Android","applicationCategory":"EducationalApplication","url":"https://williamjiamin.github.io/simple-japanese-site/","publisher":{"@type":"Organization","name":"RippaX Labs, LLC","url":"https://rippaxlabs.com/"}}]}</script>
   <link rel="stylesheet" href="style.css">
   <script defer src="preview.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "./#home",
+    "url": {
+      "@id": "./"
+    },
+    "inLanguage": "en",
+    "name": "Simple JLPT Prep",
+    "hasPart": {
+      "@type": "LearningResource",
+      "@id": "./#pitch",
+      "url": {
+        "@id": "./#pitch"
+      },
+      "name": "Japanese pitch accent",
+      "inLanguage": [
+        "en",
+        "ja"
+      ],
+      "about": {
+        "@type": "Language",
+        "name": "Japanese"
+      },
+      "learningResourceType": "Interactive exercise",
+      "teaches": "Japanese pitch accent",
+      "description": "Read the kana above the word, then follow the pitch line one mora at a time."
+    },
+    "relatedLink": [
+      {
+        "@id": "study-cards.html#station-pack"
+      },
+      {
+        "@id": "../simple-chinese-site/mandarin-tones.html#pair-0"
+      },
+      {
+        "@id": "../simple-chinese-site/#tone-lab"
+      },
+      {
+        "@id": "https://dictore.com/#koelens-example"
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="hub">
 <main>
@@ -95,6 +140,11 @@
   </div>
 
   <div class="release">
+    <section class="pitch-bridge" aria-labelledby="pitch-bridge-title">
+      <h2 id="pitch-bridge-title">Japanese pitch accent</h2>
+      <p>Read the kana above the word, then follow the pitch line one mora at a time.</p>
+      <p><a href="#pitch">Try the pitch guide</a> · Compare with <a href="../simple-chinese-site/#tone-lab">Mandarin tone pairs</a>.</p>
+    </section>
     <span class="badge">iPhone and iPad release in review · Android in development</span>
     <nav aria-label="Help and policies">
       <a href="privacy.html">Privacy</a>
@@ -103,6 +153,7 @@
       <a href="https://rippaxlabs.com/" rel="noopener">RippaX Labs</a>
       <a href="https://learn-it-free.com/" rel="noopener">Learn-It-Free</a>
     </nav>
+    <p class="sound-links"><a href="study-cards.html#station-pack">Japanese object cards</a> · <a href="../simple-chinese-site/mandarin-tones.html#pair-0">Mandarin tone pairs</a> · <a href="https://dictore.com/#koelens-example" rel="noreferrer">KoeLens example on Dictore</a></p>
   </div>
 
   <footer>
