@@ -32,14 +32,11 @@
 .sheet .seal { color: var(--vermillion); font-size: 1.4rem; }
 .cards-main { width: 100%; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
 .cards-main h1 { font-size: clamp(2rem, 5.3vw, 4.25rem); text-wrap: balance; }
-/* Keep each full route legible; the rail can pan, not the document. */
+/* Wrap full route labels without horizontal panning. */
 .sheet .topbar nav, .cards-main .jump-pills {
   min-width: 0;
   max-width: 100%;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  overscroll-behavior-inline: contain;
+  flex-wrap: wrap;
   gap: var(--study-row);
 }
 .sheet .topbar nav a, .cards-main .jump-pills a { flex: none; white-space: nowrap; min-width: 44px; }

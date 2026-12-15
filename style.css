@@ -369,12 +369,9 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 .hub #furigana[aria-pressed="true"] span { background: #1b2538; color: #fffdf5; }
 .hub #pitch { --beat-well: #1b2538; }
 .hub nav {
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   min-width: 0;
   max-width: 100%;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scrollbar-width: thin;
   justify-content: space-between;
 }
 .hub nav a {
