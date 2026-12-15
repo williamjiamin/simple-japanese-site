@@ -32,7 +32,27 @@
 .sheet .seal { color: var(--vermillion); font-size: 1.4rem; }
 .cards-main { width: 100%; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
 .cards-main h1 { font-size: clamp(2rem, 5.3vw, 4.25rem); text-wrap: balance; }
-.cards-main .jump-pills a { border-bottom: 1px solid var(--line); text-decoration: none; }
+/* Keep each full route legible; the rail can pan, not the document. */
+.sheet .topbar nav, .cards-main .jump-pills {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  overscroll-behavior-inline: contain;
+  gap: var(--study-row);
+}
+.sheet .topbar nav a, .cards-main .jump-pills a { flex: none; white-space: nowrap; min-width: 44px; }
+.sheet nav a:focus-visible, .cards-main .jump-pills a:focus-visible { outline-offset: -3px; }
+.cards-main .jump-pills a {
+  padding-inline: .85rem;
+  border-radius: 2rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: #1b2538;
+  text-decoration: none;
+}
+.cards-main .jump-pills a:is(:hover,:focus-visible) { background: #1b2538; color: #fffdf5; }
 .cards-main .beat-key { color: var(--indigo); max-width: 66ch; }
 .cards-main .section-head { max-width: 72ch; }
 .cards-main .study-cards-grid {
@@ -50,7 +70,7 @@
   box-shadow: 0 4px 16px #39271909;
 }
 .study-card .pitch-badge {
-  --beat-well: #221a14;
+  --beat-well: #1b2538;
   display: inline-flex;
   align-items: center;
   gap: var(--study-row);
