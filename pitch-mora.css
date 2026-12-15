@@ -59,18 +59,17 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
   align-items: start;
-  gap: var(--study-inset);
+  gap: max(.78rem, var(--study-inset));
 }
 .study-card {
   min-width: 0;
   border-radius: var(--study-radius);
-  border: 1px solid var(--line);
+  border: 1px solid #a39b88;
   padding: var(--study-inset);
-  background: var(--paper);
+  background: #fffcf5;
   box-shadow: 0 4px 16px #39271909;
 }
 .study-card .pitch-badge {
-  --beat-well: #1b2538;
   display: inline-flex;
   align-items: center;
   gap: var(--study-row);
@@ -90,7 +89,8 @@
   overflow: visible;
 }
 .study-card .card-word { font: bold 2rem/1.35 serif; margin-top: var(--study-break); }
-.study-card rt { font: 500 .95rem/1.55 sans-serif; color: #8d4908; }
+.study-card ruby { ruby-position: over; ruby-align: center; }
+.study-card rt { font: 650 .95rem/1.5 sans-serif; color: #275446; letter-spacing: .035em; }
 .study-card p { margin: var(--study-row) 0; }
 .study-card .card-meaning { color: var(--indigo); font-weight: 650; border-top: 1px solid var(--line); padding-top: var(--study-break); }
 .study-card .card-dlgs { border-top: 1px solid var(--line); margin-top: var(--study-break); }
@@ -109,23 +109,25 @@
 .sound-links a { display: inline-flex; align-items: center; min-height: 44px; color: #30415d; text-underline-offset: 4px; }
 .sound-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
-/* Keep printable light cards. Limit amber glass to the pronunciation guide. */
+/* Keep printable light cards and common celadon cues. */
 .study-card {
-  --beat-well: #39291c;
-  color: #281d16;
+  --beat-well: #e3ebe3;
+  --beat-ink: #214c40;
+  --beat-line: #87998a;
+  color: #1c1e1b;
 }
 .study-card p, .study-card li, .study-card .card-num { color: #52483e; }
 .study-card .card-meaning { color: #283958; }
-.study-card rt { font-weight: 650; color: #793c05; }
 .study-card .pitch-badge {
-  --beat-well: #39291c;
   background: var(--beat-well);
-  color: #f5f2ed;
+  border: 1px solid var(--beat-line);
+  color: var(--beat-ink);
   flex-wrap: wrap;
   max-width: 100%;
-  border-radius: 12px;
+  border-radius: .6rem;
+  column-gap: .55rem;
 }
-.study-card .pitch-badge svg { width: 3.8rem; stroke-width: 5; color: #ffc363; stroke-linejoin: round; }
+.study-card .pitch-badge svg { width: 3.8rem; stroke-width: 5; color: currentColor; stroke-linejoin: round; }
 .study-card .mora-breakdown summary {
   display: flex;
   flex-wrap: wrap;
@@ -141,20 +143,21 @@
   margin-inline-start: auto;
   gap: .32rem;
   padding: .35rem .55rem;
-  color: #39291c;
-  background: #f5ebd8;
+  color: var(--beat-ink);
+  background: var(--beat-well);
+  border: 1px solid var(--beat-line);
   border-radius: .58rem;
 }
 .beat-strip > span { display: grid; text-align: center; min-width: 1.05rem; gap: .1rem; }
-.beat-strip small { font: 700 .7rem/1.25 system-ui,sans-serif; color: #783d0b; }
+.beat-strip small { font: 700 .7rem/1.25 system-ui,sans-serif; color: var(--beat-ink); }
 .study-card:is(:hover,:focus-within) .beat-strip, .mora-breakdown[open] .beat-strip {
-  background: var(--beat-well);
-  color: #f5f2ed;
+  background: #315b4d;
+  color: #fffcf5;
 }
 .study-card:is(:hover,:focus-within) .beat-strip small, .mora-breakdown[open] .beat-strip small {
-  color: #ffc363;
+  color: #fffcf5;
 }
-.study-card:is(:hover,:focus-within) .pitch-badge { box-shadow: 0 0 0 2px #e59839; }
+.study-card:is(:hover,:focus-within) .pitch-badge { box-shadow: 0 0 0 1px #477a65; }
 .study-card .mora-breakdown p { color: #51371e; }
 @media (forced-colors: active) {
   .study-card .pitch-badge { --beat-well: Canvas; }
