@@ -412,3 +412,32 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 @media (forced-colors: active) {
   .hub .pattern svg circle:last-child { fill: Canvas; }
 }
+
+/* The small contour previews each example without changing the review queue. */
+#tracks button svg {
+  --beat-well: #39291c;
+  display: block;
+  box-sizing: border-box;
+  width: min(100%, 5.25rem);
+  min-width: 0;
+  margin-top: .42rem;
+  padding: .27rem .34rem;
+  border-radius: .65rem;
+  fill: none;
+  color: #ffc363;
+  background: var(--beat-well);
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#tracks button:is(:hover,:focus-visible) svg {
+  outline: 2px solid #bb6712;
+  outline-offset: 2px;
+  color: #fff5dc;
+}
+.hub #flashcards .word ruby { color: #281d16; }
+.hub #flashcards .word rt { color: #793c05; }
+@media (forced-colors: active) {
+  #tracks button svg { --beat-well: Canvas; border: 1px solid CanvasText; }
+}

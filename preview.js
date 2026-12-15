@@ -3,7 +3,7 @@
   // A normalised, supplied reading only. Do not invent pitch from spelling.
   function moras(reading) {
     const kana = reading.normalize('NFKC');
-    if (!/^[ぁ-ゖァ-ヺー]+$/u.test(kana)) return [];
+    if (!/^[ぁ-ゖァ-ヺー]{1,96}$/u.test(kana) || kana.startsWith('ー')) return [];
     const beats = [];
     for (const letter of kana) {
       if (/[ぁぃぅぇぉゃゅょゎァィゥェォャュョヮ]/u.test(letter)) {
@@ -40,10 +40,11 @@
   }
 
   const svgNode = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
-  function drawBeats(svg, map) {
+  function drawBeats(svg, map, small = false) {
     const { beats, levels, unplaced } = map;
     const step = 200 / levels.length;
-    const y = level => level === 'H' ? 4 : 18;
+    const y = level => level === 'H' ? (small ? 8 : 4) : (small ? 34 : 18);
+    const elbow = Math.min(step * .22, small ? 11 : 6);
     let d = 'M0 ' + y(levels[0]);
     const path = svgNode('path');
     svg.replaceChildren(path);
@@ -51,12 +52,12 @@
       const next = i === beats.length;
       if (i && levels[i - 1] !== level) {
         const x = step * i;
-        d += ' H' + (x - 6) + ' L' + (x + 6) + ' ' + y(level);
+        d += ' H' + (x - elbow) + ' L' + (x + elbow) + ' ' + y(level);
       }
       const dot = svgNode('circle');
       dot.setAttribute('cx', String((i + .5) * step));
       dot.setAttribute('cy', String(y(level)));
-      dot.setAttribute('r', '3.8');
+      dot.setAttribute('r', small ? '6' : '3.8');
       dot.setAttribute('fill', next ? 'var(--beat-well, #273e66)' : 'currentColor');
       svg.append(dot);
       return (next ? 'particle' : beats[i]) + (level === 'H' ? ' high' : ' low');
@@ -76,8 +77,8 @@
       const map = mapBeats(reading, badge.textContent.trim(), badge.dataset.following);
       if (!map) return;
       const svg = svgNode('svg');
-      svg.setAttribute('viewBox', '0 0 200 22');
-      const explanation = drawBeats(svg, map);
+      svg.setAttribute('viewBox', '0 0 200 42');
+      const explanation = drawBeats(svg, map, true);
       badge.prepend(svg);
       const details = document.createElement('details');
       details.className = 'mora-breakdown';
@@ -85,6 +86,22 @@
       summary.textContent = map.beats.length + ' morae' + (map.unplaced ? ' · check extra beat' : '');
       const key = document.createElement('p');
       key.textContent = explanation;
+      // Fixed two-row key. Reading and levels stay aligned without revealing
+      // a guessed particle or reflowing the grid on keyboard focus or hover.
+      const strip = document.createElement('span');
+      strip.className = 'beat-strip';
+      strip.setAttribute('aria-hidden', 'true');
+      map.levels.forEach((level, i) => {
+        const cell = document.createElement('span');
+        const kana = document.createElement('b');
+        kana.lang = 'ja';
+        kana.textContent = map.beats[i] ?? '○';
+        const pitch = document.createElement('small');
+        pitch.textContent = level;
+        cell.append(kana, pitch);
+        strip.append(cell);
+      });
+      summary.append(strip);
       details.append(summary, key);
       card.querySelector('.card-word').after(details);
     });
@@ -161,6 +178,17 @@
   }
 
   tracks.forEach((button, i) => {
+    const sample = samples[i];
+    const map = mapBeats(sample.kana, sample.accent);
+    if (map) {
+      const spark = svgNode('svg');
+      spark.setAttribute('viewBox', '0 0 200 42');
+      spark.setAttribute('focusable', 'false');
+      const description = drawBeats(spark, map, true);
+      button.append(spark);
+      button.setAttribute('aria-label', 'N' + (5 - i) + ' · ' +
+        button.querySelector('span').textContent + ' · ' + sample.word + ' · ' + description);
+    }
     button.disabled = false;
     button.addEventListener('click', () => {
       queue.unshift(queue.splice(queue.indexOf(i), 1)[0]);

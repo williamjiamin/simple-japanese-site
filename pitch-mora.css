@@ -108,3 +108,55 @@
 .sound-links { flex: 1 0 100%; margin: .55rem 0; font: 500 .9rem/1.55 system-ui,sans-serif; }
 .sound-links a { display: inline-flex; align-items: center; min-height: 44px; color: #30415d; text-underline-offset: 4px; }
 .sound-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Keep printable light cards. Limit amber glass to the pronunciation guide. */
+.study-card {
+  --beat-well: #39291c;
+  color: #281d16;
+}
+.study-card p, .study-card li, .study-card .card-num { color: #52483e; }
+.study-card .card-meaning { color: #283958; }
+.study-card rt { font-weight: 650; color: #793c05; }
+.study-card .pitch-badge {
+  --beat-well: #39291c;
+  background: var(--beat-well);
+  color: #f5f2ed;
+  flex-wrap: wrap;
+  max-width: 100%;
+  border-radius: 12px;
+}
+.study-card .pitch-badge svg { width: 3.8rem; stroke-width: 5; color: #ffc363; stroke-linejoin: round; }
+.study-card .mora-breakdown summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  padding-block: .35rem;
+  color: #35261b;
+  font-size: .83rem;
+}
+.study-card .mora-breakdown summary::before { margin-right: .12rem; }
+.beat-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  margin-inline-start: auto;
+  gap: .32rem;
+  padding: .35rem .55rem;
+  color: #39291c;
+  background: #f5ebd8;
+  border-radius: .58rem;
+}
+.beat-strip > span { display: grid; text-align: center; min-width: 1.05rem; gap: .1rem; }
+.beat-strip small { font: 700 .7rem/1.25 system-ui,sans-serif; color: #783d0b; }
+.study-card:is(:hover,:focus-within) .beat-strip, .mora-breakdown[open] .beat-strip {
+  background: var(--beat-well);
+  color: #f5f2ed;
+}
+.study-card:is(:hover,:focus-within) .beat-strip small, .mora-breakdown[open] .beat-strip small {
+  color: #ffc363;
+}
+.study-card:is(:hover,:focus-within) .pitch-badge { box-shadow: 0 0 0 2px #e59839; }
+.study-card .mora-breakdown p { color: #51371e; }
+@media (forced-colors: active) {
+  .study-card .pitch-badge { --beat-well: Canvas; }
+  .beat-strip { border: 1px solid CanvasText; }
+}
