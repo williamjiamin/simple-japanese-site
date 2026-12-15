@@ -1,5 +1,96 @@
 // Five static examples for the public website, not the app's lesson data or scheduler.
 (() => {
+  // A normalised, supplied reading only. Do not invent pitch from spelling.
+  function moras(reading) {
+    const kana = reading.normalize('NFKC');
+    if (!/^[ぁ-ゖァ-ヺー]+$/u.test(kana)) return [];
+    const beats = [];
+    for (const letter of kana) {
+      if (/[ぁぃぅぇぉゃゅょゎァィゥェォャュョヮ]/u.test(letter)) {
+        const last = beats[beats.length - 1];
+        if (!last || last.length > 1 || /[っッんンー]/u.test(last)) return [];
+        beats[beats.length - 1] += letter;
+      } else {
+        beats.push(letter);
+      }
+    }
+    return beats;
+  }
+
+  // Match the lookup pill: a hollow end denotes the following particle.
+  // Only a stated accent or explicit annotation licenses that extra position.
+  function mapBeats(reading, label, following) {
+    const beats = moras(reading);
+    if (!beats.length) return null;
+    const count = beats.length;
+    const number = label.match(/\[(\d+)\]$/);
+    if (number) {
+      const drop = Number(number[1]);
+      if (drop > count) return null;
+      const levels = [...beats, 'particle'].map((_, i) =>
+        (drop === 1 ? i === 0 : i > 0 && (!drop || i < drop)) ? 'H' : 'L');
+      return { beats, levels, unplaced: '' };
+    }
+    const source = label.match(/^Pitch: ([LH]+)$/)?.[1];
+    if (!source || source.length < count || source.length > count + 1) return null;
+    const levels = Array.from(source.slice(0, count));
+    if (following === 'H' || following === 'L') levels.push(following);
+    // A surplus authored level need not be a particle. Keep it outside the word.
+    return { beats, levels, unplaced: source.slice(count) };
+  }
+
+  const svgNode = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
+  function drawBeats(svg, map) {
+    const { beats, levels, unplaced } = map;
+    const step = 200 / levels.length;
+    const y = level => level === 'H' ? 4 : 18;
+    let d = 'M0 ' + y(levels[0]);
+    const path = svgNode('path');
+    svg.replaceChildren(path);
+    const cues = levels.map((level, i) => {
+      const next = i === beats.length;
+      if (i && levels[i - 1] !== level) {
+        const x = step * i;
+        d += ' H' + (x - 6) + ' L' + (x + 6) + ' ' + y(level);
+      }
+      const dot = svgNode('circle');
+      dot.setAttribute('cx', String((i + .5) * step));
+      dot.setAttribute('cy', String(y(level)));
+      dot.setAttribute('r', '3.8');
+      dot.setAttribute('fill', next ? 'var(--beat-well, #273e66)' : 'currentColor');
+      svg.append(dot);
+      return (next ? 'particle' : beats[i]) + (level === 'H' ? ' high' : ' low');
+    });
+    path.setAttribute('d', d + ' H200');
+    const explanation = cues.join(' · ') + (unplaced ? ' · extra ' + unplaced + ' unverified' : '');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', explanation);
+    return explanation;
+  }
+
+  if (document.querySelector('.cards-main')) {
+    document.querySelectorAll('.study-card').forEach(card => {
+      const badge = card.querySelector('.pitch-badge');
+      const reading = card.querySelector('.card-word rt')?.textContent.trim();
+      if (!badge || !reading) return;
+      const map = mapBeats(reading, badge.textContent.trim(), badge.dataset.following);
+      if (!map) return;
+      const svg = svgNode('svg');
+      svg.setAttribute('viewBox', '0 0 200 22');
+      const explanation = drawBeats(svg, map);
+      badge.prepend(svg);
+      const details = document.createElement('details');
+      details.className = 'mora-breakdown';
+      const summary = document.createElement('summary');
+      summary.textContent = map.beats.length + ' morae' + (map.unplaced ? ' · check extra beat' : '');
+      const key = document.createElement('p');
+      key.textContent = explanation;
+      details.append(summary, key);
+      card.querySelector('.card-word').after(details);
+    });
+    return;
+  }
+
   const samples = [
     { word: '雨', kana: 'あめ', gloss: 'rain', accent: 'Atamadaka [1]', pitch: 'HL' },
     { word: '花見', kana: 'はなみ', gloss: 'cherry blossom viewing', accent: 'Odaka [3]', pitch: 'LHH' },
@@ -20,16 +111,9 @@
   let playing;
 
   function draw(pitch) {
-    // One slot per mora. An odaka fall is on the following particle, not the word.
-    const y = note => note === 'H' ? 4 : 18;
-    let d = 'M0 ' + y(pitch[0]);
-    for (let i = 1; i < pitch.length; i++) {
-      if (pitch[i] === pitch[i - 1]) continue;
-      const x = 200 * i / pitch.length;
-      d += `H${x - 6} Q${x} ${y(pitch[i - 1])} ${x} 11 T${x + 6} ${y(pitch[i])}`;
-    }
-    chart.firstElementChild.setAttribute('d', d + ' H200');
-    chart.setAttribute('aria-label', Array.from(pitch, p => p === 'H' ? 'high' : 'low').join(', '));
+    const sample = samples[queue[0]];
+    const map = mapBeats(sample.kana, sample.accent);
+    if (map) drawBeats(chart, map);
     // A stylised envelope for each tone, not a recording.
     const bars = Array.from({ length: 48 }, (_, i) => {
       const phase = (i + 0.5) * pitch.length / 48;
