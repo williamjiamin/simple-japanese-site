@@ -1,0 +1,86 @@
+/* Study page only. Keep the lesson, dialogues and no-script readings intact. */
+.sheet {
+  --study-inset: clamp(11px, 12.5vw - 28.75px, 16px);
+  --study-row: 9px;
+  --study-break: 11px;
+  --study-radius: 12px;
+  width: min(74rem, 100% - 2 * var(--study-inset));
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.sheet .topbar, .cards-main .jump-pills, .study-card .card-head, .sheet .topbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--study-row) var(--study-inset);
+}
+.sheet .topbar, .study-card .card-head { justify-content: space-between; }
+.sheet .topbar { padding-block: var(--study-inset); border-bottom: 1px solid var(--line); }
+.sheet .topbar nav { margin: 0; }
+.sheet .topbar a, .cards-main .jump-pills a, .cards-main summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 600 .88rem/1.4 system-ui, sans-serif;
+}
+.sheet .status-pill, .cards-main .eyebrow, .study-card .card-num {
+  font: 600 .74rem/1.5 system-ui, sans-serif;
+  color: var(--soft-ink);
+  letter-spacing: .045em;
+}
+.sheet .brand { color: var(--indigo); text-decoration: none; gap: .35rem; }
+.sheet .seal { color: var(--vermillion); font-size: 1.4rem; }
+.cards-main { width: 100%; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+.cards-main h1 { font-size: clamp(2rem, 5.3vw, 4.25rem); text-wrap: balance; }
+.cards-main .jump-pills a { border-bottom: 1px solid var(--line); text-decoration: none; }
+.cards-main .beat-key { color: var(--indigo); max-width: 66ch; }
+.cards-main .section-head { max-width: 72ch; }
+.cards-main .study-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  align-items: start;
+  gap: var(--study-inset);
+}
+.study-card {
+  min-width: 0;
+  border-radius: var(--study-radius);
+  border: 1px solid var(--line);
+  padding: var(--study-inset);
+  background: var(--paper);
+  box-shadow: 0 4px 16px #39271909;
+}
+.study-card .pitch-badge {
+  --beat-well: #221a14;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--study-row);
+  padding: 5px var(--study-break);
+  border-radius: 100px;
+  background: var(--beat-well);
+  color: #f5f2ed;
+  font: 600 .82rem/1.45 system-ui, sans-serif;
+}
+.study-card .pitch-badge svg {
+  width: 4.5rem;
+  color: #f5a623;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  overflow: visible;
+}
+.study-card .card-word { font: bold 2rem/1.35 serif; margin-top: var(--study-break); }
+.study-card rt { font: 500 .95rem/1.55 sans-serif; color: #8d4908; }
+.study-card p { margin: var(--study-row) 0; }
+.study-card .card-meaning { color: var(--indigo); font-weight: 650; border-top: 1px solid var(--line); padding-top: var(--study-break); }
+.study-card .card-dlgs { border-top: 1px solid var(--line); margin-top: var(--study-break); }
+.study-card .request-box { padding: var(--study-break); border-left: 3px solid #d59436; background: var(--washi); }
+.study-card .request-box span { display: block; }
+.study-card summary { cursor: pointer; color: var(--indigo); }
+.study-card summary::before { content: '+'; color: var(--vermillion); margin-right: .65em; }
+.study-card details[open] > summary::before { content: '−'; }
+.study-card .mora-breakdown p { margin-top: 0; font: 500 .95rem/1.65 system-ui, sans-serif; }
+.sheet :focus-visible { outline: 3px solid var(--vermillion); outline-offset: 2px; }
+@media (forced-colors: active) {
+  .study-card .pitch-badge { border: 1px solid CanvasText; --beat-well: Canvas; }
+}
