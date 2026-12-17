@@ -60,6 +60,8 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 
 /* The landing page alone carries the split study desk. */
 .hub {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
   --washi: #f7f3ea;
   --paper: #fcf9f2;
   --ink: #1a1b1e;
@@ -116,7 +118,7 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
   font-size: .8rem;
   flex-wrap: wrap;
 }
-.masthead strong { font: bold 1.3rem var(--display); white-space: nowrap; }
+.masthead strong { font: bold 1.125rem var(--display); text-align: center; text-wrap: balance; }
 .masthead strong span {
   display: inline-block;
   border: 1.5px solid;
@@ -137,7 +139,7 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 }
 .hub .welcome { grid-area: welcome; padding: 2.7rem var(--inset) 2.5rem; }
 .hub h1 {
-  font: bold clamp(2.1rem, 3.5vw, 3rem)/1.12 var(--display);
+  font: bold clamp(2.1rem, 3.5vw, 2.6rem)/1.12 var(--display);
   letter-spacing: -.022em;
   margin: 0;
   text-wrap: balance;
@@ -227,7 +229,7 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
   padding: 1.125rem;
   background: var(--grain) 0 0/128px 128px, #fffdf5;
 }
-.card-top { font-size: .75rem; gap: .4rem; color: var(--soft-ink); }
+.card-top { flex-wrap: wrap; font-size: .75rem; gap: .4rem; color: var(--soft-ink); }
 .hub #furigana { font-size: .78rem; padding: .32rem .6rem; color: var(--ink); }
 .word { text-align: center; margin-block: 1.5rem 2.5rem; }
 .word ruby {
@@ -353,7 +355,8 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 /* The reading control stays in the paper card, with ink indicating the active view. */
 .hub #furigana {
   min-height: 44px;
-  white-space: nowrap;
+  max-width: 100%;
+  margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
 }
 .hub #furigana[aria-pressed="true"] { border-color: #79869d; background: #f7f9fd; }
@@ -368,33 +371,48 @@ footer { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 }
 .hub #furigana[aria-pressed="true"] span { background: #1b2538; color: #fffdf5; }
 .hub #pitch { --beat-well: #1b2538; }
+/* Keep complete routes on the paper, including after a text-size change.
+   Wrap whole links first; only wrap text if one link exceeds the row. */
 .hub nav {
-  flex-wrap: nowrap;
   min-width: 0;
   max-width: 100%;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scrollbar-width: thin;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: .25rem;
 }
 .hub nav a {
   min-width: 44px;
   min-height: 44px;
   flex: none;
-  white-space: nowrap;
+  max-width: 100%;
   text-align: center;
   border-radius: 1.5rem;
 }
 .hub nav a:focus-visible { outline-offset: -2px; }
 .hub .masthead nav { gap: .55rem; }
 @media (min-width: 65.01rem) {
-  .hub .masthead { flex-wrap: nowrap; gap: .75rem; padding-inline: 2rem; }
-  .hub .masthead .platform { white-space: nowrap; font-size: .74rem; padding-inline: .52rem; }
+  .hub .masthead { justify-content: center; gap: .25rem .75rem; padding-inline: clamp(1rem, 10vw - 7rem, 2rem); }
+  .hub .masthead nav { margin-inline: auto; }
+  .hub .masthead .platform { font-size: .74rem; padding-inline: .52rem; }
 }
 @media (max-width: 80rem) { .hub .masthead .platform { display: none; } }
 @media (max-width: 41rem) {
-  .hub .masthead nav { gap: .25rem; width: 100%; }
+  .hub .masthead nav { gap: .25rem .55rem; width: 100%; }
   .hub .release nav { gap: .42rem; }
+}
+/* Text-only zoom can leave the viewport breakpoints unchanged. */
+@container (max-width: 65rem) {
+  .hub main {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "header" "welcome" "deck" "features" "release" "foot";
+  }
+  .hub aside { width: min(100% - 2 * var(--inset), 24rem); margin-inline: auto; }
+}
+@container (max-width: 40rem) {
+  #tracks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 3rem), 1fr)); }
+  #tracks button { padding-inline: .3rem; }
+  #tracks b { font-size: 1.36rem; }
+  .features { grid-template-columns: 1fr; }
 }
 @media (forced-colors: active) {
   .hub #furigana[aria-pressed="true"] span { border: 1px solid Highlight; }
