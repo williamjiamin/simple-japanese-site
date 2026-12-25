@@ -1,4 +1,4 @@
-# Simple JLPT Prep website
+# Rippa Japanese website
 
 Public App Store support pages for the private iOS project.
 
